@@ -3,7 +3,7 @@
 > **How to use this document:** This is the living source of truth for the **YouTube Shadowing** application. Sections marked `[Planned]` or `[To Be Filled]` should be updated as each phase is designed, implemented, and verified.
 >
 > **Repository:** `https://github.com/tylerpham102703-wq/shadowing.git`
-> **Project Status:** Implemented (Phases 1–5 Complete; Remote Push Pending Auth)
+> **Project Status:** Implemented (Phases 1–5 Complete)
 > **Last Updated:** 2026-12-10
 
 ---
@@ -342,10 +342,10 @@ Because the YouTube IFrame Player API does not provide native per-segment stop c
 
 ## 9. Phased Implementation Roadmap
 
-### Phase 0 — Project Setup & Planning `[In Progress]`
+### Phase 0 — Project Setup & Planning `[Done]`
 - [x] Create `c:\Personal\shadowing` workspace folder
 - [x] Create living documentation & plan (`DOCUMENTATION.md`, `README.md`)
-- [ ] Initialize git repository, connect remote, and push initial commit *(repo initialized & committed locally; awaiting GitHub authentication for `tylerpham102703-wq`)*
+- [x] Initialize git repository, connect remote, and push initial commit
 
 ### Phase 1 — App Scaffolding & YouTube Embed `[Done]`
 - [x] Initialize Vite + React + TypeScript + Tailwind CSS project (and Vitest)
