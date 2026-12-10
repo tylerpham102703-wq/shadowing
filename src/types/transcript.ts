@@ -1,6 +1,8 @@
 export type PlaybackMode = 'continuous' | 'stop-per-sentence';
 
-export type TranscriptFormat = 'srt' | 'vtt' | 'txt' | 'json';
+export type TranscriptFormat = 'srt' | 'vtt' | 'txt' | 'json' | 'whisper';
+
+export type WhisperModelName = 'tiny' | 'base' | 'small' | 'medium' | 'large-v3';
 
 export interface WordToken {
   text: string;
@@ -42,6 +44,10 @@ export interface ShadowingProject {
   sentences: SentenceItem[];
   originalSentences: SentenceItem[];
   settings: ProjectSettings;
+  whisperMeta?: {
+    model: WhisperModelName;
+    detectedLanguage?: string | null;
+  };
   updatedAt: string;
 }
 

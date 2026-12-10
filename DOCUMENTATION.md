@@ -127,7 +127,8 @@ shadowing/
 ├── package.json                     # Dependencies & npm scripts
 ├── tsconfig.json                    # Strict TypeScript config
 ├── vite.config.ts                   # Vite + Tailwind v4 + Vitest config
-├── docs/                            # Supplemental docs folder
+├── docs/
+│   └── WHISPER_PLAN.md              # Detailed plan for Whisper auto-transcription (Phase W1–W4)
 ├── src/
 │   ├── index.css                    # Tailwind CSS entry
 │   ├── main.tsx                     # React 19 root mount
@@ -469,3 +470,9 @@ Because the YouTube IFrame Player API does not provide native per-segment stop c
   - Added `localStorage` project persistence, `.srt`/`.vtt`/`.json` export, built-in sample project, `ImportModal`, and keyboard shortcuts (`Space`, `R`, `↑`/`↓`, `H`).
   - Verified `npm run typecheck`, `npm test` (6 files, 24 tests passed), and `npm run build`.
 - **Next:** Complete GitHub authentication for `tylerpham102703-wq` and push `main` to origin; run manual live-video verification via `npm run dev`.
+
+### 2026-12-10 — Whisper Auto-Transcription Plan & Implementation
+- **Completed:** Created [docs/WHISPER_PLAN.md](./docs/WHISPER_PLAN.md) and implemented Phases W1–W3 + local audio upload:
+  - Backend (`backend/app/`): FastAPI service (`/api/health`, `/api/transcribe`, `/api/transcribe/upload`, `/api/jobs/{job_id}`), `yt-dlp` audio extraction (`youtube_audio.py`), `faster-whisper` word-timestamp transcription + VAD (`whisper_engine.py`), sequential job queue + cleanup (`job_manager.py`), and JSON disk cache (`cache.py`).
+  - Frontend: Vite `/api` proxy (`vite.config.ts`), `src/lib/whisperClient.ts`, and dual-tab `ImportModal.tsx` (**Auto-Transcribe (Whisper)** + **Upload / Paste File**).
+- **Next:** Run live YouTube video benchmark with `npm run dev:whisper` + `npm run dev` to verify end-to-end Whisper transcription speed.

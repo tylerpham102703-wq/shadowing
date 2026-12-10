@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:whisper": "backend\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --port 8000 --reload",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:whisper": "backend\\.venv\\Scripts\\python.exe -m pytest backend/tests",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
